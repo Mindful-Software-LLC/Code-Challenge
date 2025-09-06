@@ -1,0 +1,47 @@
+# mood_analyzer_task:
+#   description: >
+#     Analyze the provided journal entry text: "{text}" to determine the author's mood and emotional state.
+    
+#     You must return a structured analysis in the following JSON format:
+#     {
+#       "primary_mood": "string (e.g., happy, sad, anxious, excited, neutral)",
+#       "mood_score": "float between 0.0 and 1.0 (confidence in mood assessment)",
+#       "emotions": ["array", "of", "specific", "emotions", "detected"],
+#       "themes": ["array", "of", "key", "themes", "or", "topics"],
+#       "summary": "brief summary of the emotional analysis"
+#     }
+    
+#     Focus on:
+#     - One primary mood that best captures the overall emotional state
+#     - Specific emotions present in the text
+#     - Key life themes or topics mentioned
+#     - Provide a confidence score for your mood assessment
+    
+#   expected_output: >
+#     A JSON object containing primary_mood, mood_score, emotions array, themes array, and summary string
+#   agent: journal_entry_mood_analyzer
+
+
+mood_analyzer_task:
+  description: >
+    You are helping with a personal journaling application that provides emotional insights to users.
+    
+    Analyze the provided journal entry text: "{text}" to help the user understand their emotional patterns.
+    This is NOT medical advice or clinical analysis - just friendly emotional awareness for personal reflection.
+    
+    Return ONLY a valid JSON object with NO markdown formatting, NO code blocks, NO backticks.
+    
+    Required JSON format:
+    {
+      "primary_mood": "string (e.g., happy, content, reflective, energetic, calm)",
+      "mood_score": "float between 0.0 and 1.0",
+      "emotions": ["array", "of", "emotions", "detected"],
+      "themes": ["array", "of", "topics", "mentioned"],
+      "summary": "encouraging summary of the emotional tone for personal reflection"
+    }
+    
+    Return only the JSON object - no other text or formatting.
+    
+  expected_output: >
+    Pure JSON object with no markdown formatting
+  agent: journal_entry_mood_analyzer

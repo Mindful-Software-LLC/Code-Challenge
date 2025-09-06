@@ -1,0 +1,29 @@
+[project]
+name = "mindful_journal"
+version = "0.1.0"
+description = "mindful-journal using crewAI"
+authors = [{ name = "Your Name", email = "you@example.com" }]
+requires-python = ">=3.10,<3.14"
+dependencies = [
+    "crewai[tools]>=0.177.0,<1.0.0",
+    "dotenv>=0.9.9",
+    "fastapi[standard]>=0.116.1",
+    "pydantic>=2.11.7",
+    "python-dotenv>=1.1.1",
+    "supabase>=2.18.1",
+    "uvicorn>=0.35.0",
+]
+
+[project.scripts]
+mindful_journal = "mindful_journal.main:run"
+run_crew = "mindful_journal.main:run"
+train = "mindful_journal.main:train"
+replay = "mindful_journal.main:replay"
+test = "mindful_journal.main:test"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.crewai]
+type = "crew"
