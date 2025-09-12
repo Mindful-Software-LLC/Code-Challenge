@@ -1,12 +1,8 @@
 import os
-from typing import List, Optional
 from dotenv import load_dotenv
 from mindful_journal.api.models import (
-    JournalEntryResponse,
-    JournalResponse,
     MoodAnalysis,
 )
-import json
 from mindful_journal.crew import MindfulJournal
 from supabase import create_client, Client
 
@@ -28,7 +24,6 @@ class MoodAnalyzer:
             themes=["general"],
             summary="Mood analysis temporarily unavailable",
         )
-
 
     def analyze_mood(self, journal_content: str) -> MoodAnalysis:
         try:

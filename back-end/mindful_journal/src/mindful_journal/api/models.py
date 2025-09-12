@@ -36,3 +36,7 @@ class JournalEntryResponse(BaseModel):
     mood_analysis: Optional[MoodAnalysis]
     created_at: datetime
     updated_at: datetime
+    
+class JournalEntryUpdate(BaseModel):
+    title: Optional[str] = None
+    content: Optional[str] = None
